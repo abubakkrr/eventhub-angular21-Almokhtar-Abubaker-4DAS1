@@ -1,0 +1,8 @@
+header { background: white; border-bottom: 1px solid var(--line); }
+nav, .logo { display: flex; align-items: center; }
+nav { gap: clamp(16px, 4vw, 36px); }
+a { color: #645f72; padding: 24px 0; border-bottom: 3px solid transparent; }
+a:hover, .active { color: var(--purple); text-decoration: none; }
+.active { border-color: currentColor; }
+.logo { margin-right: auto; gap: 6px; font-size: clamp(20px, 4vw, 26px); color: var(--ink); letter-spacing: -.06em; padding: 0; }
+svg { width: 1.4em; color: var(--purple); }

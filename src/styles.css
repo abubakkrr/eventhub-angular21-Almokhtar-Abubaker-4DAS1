@@ -1,1 +1,23 @@
-body { margin: 0; font-family: Arial, sans-serif; }
+:root {
+  --ink: #211d37;
+  --purple: #6335ce;
+  --line: #e5e2ec;
+  color: var(--ink);
+  background: #f8f7fc;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main, nav { width: min(1120px, 91%); margin: auto; }
+main { padding: clamp(32px, 4vw, 58px) 0 70px; }
+h1 { font-size: clamp(2.35rem, 5vw, 3.75rem); letter-spacing: -.055em; line-height: 1.07; margin: 10px 0 20px; }
+.label { color: var(--purple); text-transform: uppercase; font-weight: 750; letter-spacing: .115em; font-size: .76rem; }
+a { text-decoration: none; color: var(--purple); font-weight: 650; }
+a:hover { text-decoration: underline; }
+button { background: white; border: 1px solid var(--line); color: inherit; border-radius: 30px; padding: 11px 18px; cursor: pointer; font: 600 .94rem "Segoe UI", Arial, sans-serif; }
+button:hover { border-color: var(--purple); }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+p { color: #605b71; }
+.panel { max-width: 740px; background: white; padding: clamp(24px, 5vw, 54px); border: 1px solid var(--line); border-radius: 22px; line-height: 1.7; }
+.panel h2 { margin: 0; }
+@media(max-width: 520px) { button { padding: 11px 14px; } }

@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Header } from './header';
 
 @Component({
   selector: 'app-root',
-  template: '<h1>EventHub</h1>'
+  imports: [Header, RouterOutlet],
+  template: '<app-header /><main><router-outlet /></main>'
 })
 export class App {}

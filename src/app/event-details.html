@@ -1,0 +1,19 @@
+<a routerLink="/events">← Back to events</a>
+@if (event(); as item) {
+  <article>
+    <img [src]="item.imageUrl" alt="">
+    <div>
+      <span class="label">{{ item.category }}</span>
+      <h1>{{ item.title }}</h1>
+      <p>{{ item.description }}</p>
+      <dl>
+        <dt>When</dt><dd>{{ item.date | date:'EEEE, MMM d, y · h:mm a' }}</dd>
+        <dt>Where</dt><dd>{{ item.place }}</dd>
+        <dt>Entry</dt><dd>{{ item.price ? (item.price | currency) : 'Free' }}</dd>
+      </dl>
+    </div>
+  </article>
+} @else {
+  <h1>Event not found</h1>
+  <p>This event is missing from the catalog. Check the link or browse the other events.</p>
+}
