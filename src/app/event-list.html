@@ -1,22 +1,35 @@
-<span class="label">Student association &nbsp; / &nbsp; Spring 2027</span>
-<h1>Campus events<span>.</span></h1>
+<section class="banner">
+  <span class="label">Student association · April 2027</span>
+  <h1>Campus agenda</h1>
+  <label class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input #query type="search" aria-label="Search by event or venue" placeholder="Search by event or venue"
+      [value]="catalog.search()" (input)="catalog.search.set(query.value)">
+  </label>
+</section>
 <div class="filters">
   @for (category of categories(); track category) {
     <button [attr.aria-pressed]="catalog.category() === category"
       (click)="catalog.category.set(category)">{{ category }}</button>
   }
+  <button [attr.aria-pressed]="catalog.freeOnly()"
+    (click)="catalog.freeOnly.set(!catalog.freeOnly())">Free only</button>
   <button class="favorites" [attr.aria-pressed]="catalog.onlyFavorites()"
     (click)="catalog.onlyFavorites.set(!catalog.onlyFavorites())">♥ &nbsp;Favorites ({{ catalog.count() }})</button>
 </div>
+<div class="summary" role="status">
+  <strong>{{ catalog.matches().length }} {{ catalog.matches().length === 1 ? 'event' : 'events' }}</strong>
+  <span>Saved total &nbsp; <b>{{ catalog.total() | currency:'TND':'code':'1.0-3' }}</b></span>
+</div>
 <section aria-label="Events">
-  @for (event of visible(); track event.id) {
+  @for (event of catalog.matches(); track event.id) {
     <app-event-card [event]="event" [favorite]="catalog.favorites().includes(event.id)"
-      (toggle)="toggleFavorite($event)" />
+      (toggle)="catalog.toggleFavorite($event)" />
   } @empty {
     <div class="panel">
       <h2>No events available</h2>
-      <p>Try another category or select the heart on an event to save it here.</p>
-      <button (click)="reset()">Show all events</button>
+      <p>Clear your search and filters to see the full agenda. Your favorites will stay saved.</p>
+      <button (click)="catalog.resetFilters()">Show all events</button>
     </div>
   }
 </section>

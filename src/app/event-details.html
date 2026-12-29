@@ -9,8 +9,12 @@
       <dl>
         <dt>When</dt><dd>{{ item.date | date:'EEEE, MMM d, y · h:mm a' }}</dd>
         <dt>Where</dt><dd>{{ item.place }}</dd>
-        <dt>Entry</dt><dd>{{ item.price ? (item.price | currency) : 'Free' }}</dd>
+        <dt>Entry</dt><dd>{{ item.price ? (item.price | currency:'TND':'code':'1.0-3') : 'Free' }}</dd>
       </dl>
+      <button [attr.aria-pressed]="catalog.favorites().includes(item.id)"
+        (click)="catalog.toggleFavorite(item.id)">
+        {{ catalog.favorites().includes(item.id) ? 'Remove from favorites' : 'Add to favorites' }}
+      </button>
     </div>
   </article>
 } @else {

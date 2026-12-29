@@ -11,7 +11,7 @@
     <p>{{ event().date | date:'EEE, MMM d · h:mm a' }}</p>
     <p>{{ event().place }}</p>
     <footer>
-      <strong>{{ event().price ? (event().price | currency:'USD':'symbol':'1.0-2') : 'Free' }}</strong>
+      <strong>{{ event().price ? (event().price | currency:'TND':'code':'1.0-3') : 'Free' }}</strong>
       <a [routerLink]="['/events', event().id]">View details <span aria-hidden="true">→</span></a>
     </footer>
   </div>

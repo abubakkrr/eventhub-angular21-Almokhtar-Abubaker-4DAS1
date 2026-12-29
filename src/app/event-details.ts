@@ -11,6 +11,6 @@ import { Catalog } from './catalog';
 })
 export class EventDetails {
   readonly id = input.required<string>();
-  private readonly catalog = inject(Catalog);
+  readonly catalog = inject(Catalog);
   readonly event = computed(() => this.catalog.events().find(e => String(e.id) === this.id()));
 }
