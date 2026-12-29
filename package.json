@@ -2,7 +2,11 @@
   "name": "eventhub-abubaker",
   "version": "1.0.0",
   "private": true,
-  "scripts": {"start": "ng serve", "build": "ng build"},
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "test": "ng test --watch=false"
+  },
   "dependencies": {
     "@angular/common": "^21.0.0",
     "@angular/compiler": "^21.0.0",
@@ -16,6 +20,8 @@
     "@angular/build": "^21.0.0",
     "@angular/cli": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
-    "typescript": "~5.9.3"
+    "jsdom": "^27.4.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.12"
   }
 }
