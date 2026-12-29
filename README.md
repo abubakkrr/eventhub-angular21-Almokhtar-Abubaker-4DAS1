@@ -1,60 +1,71 @@
-# EventHub
+# EventHub — April campus agenda
 
-Abubaker’s Angular 21 mini-project for a student association. Browse six campus activities across four categories, open an event for more information and save a shortlist with the heart buttons. Three events are free. Times are local and prices are in US dollars.
+**Abubaker Almokhtar · 4DAS1**  
+Angular 21 mini-project
 
-## Run locally
+EventHub helps students plan a month of activities and see how much their choices cost. The sample agenda has six fictional events inspired by Tunisia, from a Nabeul tile workshop to a coastal cleanup. Three are free. Prices use Tunisian dinars (TND) and times are local.
 
-Install Node.js 24 with npm. Open a terminal in the directory containing `package.json` and run
+## Run the project
+
+Use Node.js 24 with npm. From the folder containing `package.json`, run the following commands.
 
 ```sh
 npm ci
 npm start
 ```
 
-Visit [localhost:4200](http://localhost:4200). The start script runs the local Angular CLI with `ng serve`. Stop it with Ctrl+C. Run `npm run build` to produce an optimized site in `dist/eventhub/browser`. A static host must serve `index.html` for application routes.
+Open [localhost:4200](http://localhost:4200). The start script runs the local Angular CLI with `ng serve`. Stop it with Ctrl+C.
 
-Tested with Angular 21.2.28, Angular CLI 21.2.34, TypeScript 5.9.3, Node.js 24.22.3 and npm 11.6.2.
-
-## Components and data
-
-| Component | Responsibility |
+| Command | Purpose |
 | --- | --- |
-| App | Hosts the shared header and the router outlet. |
-| Header | Shows the EventHub name and highlights the current navigation link, including Events on detail pages. |
-| EventList | Combines the category and favorites filters, renders cards by event ID and updates favorite IDs. Offers a reset when no events match. |
-| EventCard | Receives an event and its saved state through signal inputs. Formats the date and price, links to details and emits the ID when the heart is pressed. |
-| EventDetails | Reads the route ID through component input binding and displays the matching event or an event-specific error. |
-| About | Explains browsing and saving events. The router imports this component on demand. |
-| NotFound | Handles unmatched paths with a link back to the catalog. |
+| `npm test` | Run six Vitest tests once using Angular’s unit test builder and jsdom. |
+| `npm run build` | Generate the production files in `dist/eventhub/browser`. |
 
-The TypeScript array in `src/app/event-list.data.ts` and SVGs in `public/art` supply the catalog. The shared Catalog service exposes the event signal, stores filter and favorite signals and computes the favorite count. Changing pages preserves the selection. Reloading resets it. The app requires no API, database or login.
+Tested with Angular 21.2.28, Angular CLI 21.2.34, TypeScript 5.9.3, Vitest 4.1.12, Node.js 24.22.3 and npm 11.6.2.
 
-## Browser checks
+## Try a student budget
 
-The following scenarios passed in Edge with browser automation. To repeat them manually, start with a fresh page.
+1. Choose **Workshop**. Save Nabeul Tile Studio and Tabouna Bread Lab using their hearts. The total is TND 19.5.
+2. Select **All** and **Free only**. Three activities appear. The total stays the same because filtering keeps both saved workshops.
+3. Choose **Favorites** while the free filter is on. No events match. **Show all events** resets the filters and keeps the two saved activities.
+4. Open Nabeul Tile Studio and remove it from favorites. Return to the agenda to see TND 7.5 remaining.
+5. Search for `cafe malouf` to match both the venue and title of Malouf Listening Circle. Accents and capitalization are optional.
 
-| Action | Expected result |
+The app runs entirely in the browser. Favorites and filters survive route changes and reset on reload. The illustrations, coastal banner and favicon are local SVGs in `public/`.
+
+## Code guide
+
+| Component | Role |
 | --- | --- |
-| Open `/` | Redirect to `/events` with six illustrated cards and Events highlighted. |
-| Choose Workshop | Only Street Photography and Creative Coding remain. |
-| Select Favorites with no saved events | “No events available” appears. Show all events restores the full list. |
-| Save Street Photography and select Favorites | The counter reads 1 and the shortlist contains only that workshop. |
-| Open View details | `/events/1` shows the description, time, location and fee. Events stays highlighted. |
-| Open About, return to Events and remove the saved workshop | About highlights on its page. The selection survives navigation and removing the last favorite reduces the count to zero. |
-| Visit `/events/999` or `/events/bad` | Event not found appears. |
-| Visit `/missing` | The catch-all page displays Page not found. |
-| At 390 px wide, choose Meetup | Two cards stack vertically without horizontal scrolling. |
+| App | Keeps the header above the router outlet. |
+| Header | Links to Events and About and marks the active section. |
+| EventList | Renders the search box, filters and budget. It tracks event cards by ID and handles each card’s toggle output. |
+| EventCard | Receives an event and favorite state through signal inputs. It formats dates and fees with pipes and emits the ID when the heart is pressed. |
+| EventDetails | Uses the URL parameter to find an event. It updates the same favorites as the agenda and handles missing IDs. |
+| About | Explains how to plan a month. Angular downloads it on the first visit. |
+| NotFound | Offers a route back to the agenda for unrecognized paths. |
 
-To verify lazy loading, open DevTools → Network on `/events`, reload and filter by JS. Choose About and inspect the new JavaScript response for “About EventHub”. Navigate to Events and back to About. The browser loaded the About chunk only on the first visit during testing.
+Edit `src/app/event-list.data.ts` to change the activities. In `src/app/catalog.ts`, signals store the agenda, selected IDs and filters. Separate computed values produce the visible list, saved count and full cost.
+
+## Browser verification
+
+| Check | Expected result |
+| --- | --- |
+| Visit `/` | The browser redirects to `/events` with six events and Events highlighted. |
+| Open `/events/1` | The workshop details appear with the correct heart selection reflected in the button. |
+| Open `/events/999` or `/events/bad` | Event not found appears. |
+| Open `/missing` | The 404 page links back to Events. |
+| Inspect Network on `/events`, then open About twice | About highlights. Its JavaScript chunk loads on the first visit only. |
+| Resize to a phone width | The controls wrap and the event rows become compact cards. |
 
 ## Screenshots
 
-### Desktop catalog
-![Six campus events with category filters](screenshots/catalog.png)
+### April agenda
+![Desktop agenda with six dated activities](screenshots/catalog.png)
 
-### Workshop details
-![Street Photography date, location and price](screenshots/details.png)
+### Saved workshop
+![Nabeul Tile Studio with a button to remove the saved workshop](screenshots/details.png)
 
-### Mobile favorites
-<img src="screenshots/mobile.png" width="320" alt="Meetup filter with Campus Plant Swap saved">
+### Mobile budget
+<img src="screenshots/mobile.png" width="340" alt="Two workshops with one favorite and the saved total">
 

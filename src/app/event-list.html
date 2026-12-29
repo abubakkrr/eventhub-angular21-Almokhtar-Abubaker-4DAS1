@@ -19,7 +19,7 @@
 </div>
 <div class="summary" role="status">
   <strong>{{ catalog.matches().length }} {{ catalog.matches().length === 1 ? 'event' : 'events' }}</strong>
-  <span>Saved total &nbsp; <b>{{ catalog.total() | currency:'TND':'code':'1.0-3' }}</b></span>
+  <span>Saved total &nbsp; <b>{{ catalog.total() | currency:'TND':'TND ':'1.0-3' }}</b></span>
 </div>
 <section aria-label="Events">
   @for (event of catalog.matches(); track event.id) {

@@ -8,7 +8,7 @@
     <h2>{{ event().title }}</h2>
     <p>{{ event().date | date:'EEE, HH:mm' }} · {{ event().place }}</p>
   </div>
-  <strong>{{ event().price ? (event().price | currency:'TND':'code':'1.0-3') : 'Free' }}</strong>
+  <strong>{{ event().price ? (event().price | currency:'TND':'TND ':'1.0-3') : 'Free' }}</strong>
   <a [routerLink]="['/events', event().id]">View details <span aria-hidden="true">↗</span></a>
   <button type="button" [class.active]="favorite()" [attr.aria-pressed]="favorite()"
     [attr.aria-label]="(favorite() ? 'Remove from favorites: ' : 'Add to favorites: ') + event().title"
