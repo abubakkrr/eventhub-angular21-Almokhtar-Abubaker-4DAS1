@@ -1,0 +1,7 @@
+section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+app-event-card:only-child { max-width: 380px; }
+.filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 24px 0 28px; }
+.favorites { margin-left: auto; color: var(--purple); }
+button[aria-pressed=true] { background: var(--ink); color: white; }
+h1 span { color: var(--purple); }
+@media(max-width: 720px) { .favorites { margin: 0; } }

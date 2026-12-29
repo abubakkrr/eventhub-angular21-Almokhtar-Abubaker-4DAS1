@@ -1,0 +1,12 @@
+article { position: relative; background: white; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; height: 100%; display: flex; flex-direction: column; }
+img { width: 100%; }
+div { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+h2 { font-size: 1.32rem; letter-spacing: -.035em; margin: 8px 0 12px; }
+p { margin: 0 0 5px; font-size: .94rem; }
+p:last-of-type { margin-bottom: 19px; }
+footer { border-top: 1px solid var(--line); padding-top: 16px; display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+button { position: absolute; right: 14px; top: 14px; background: white; padding: 10px; }
+svg { width: 20px; display: block; stroke: currentColor; stroke-width: 2; fill: none; }
+.active svg { color: #c02052; fill: currentColor; }
+button:hover { background: #fff0f3; }
+a span { margin-left: 4px; }
