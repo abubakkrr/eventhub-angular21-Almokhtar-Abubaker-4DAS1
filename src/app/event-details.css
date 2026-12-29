@@ -7,3 +7,4 @@ dl { display: grid; gap: 14px; grid-template-columns: auto 1fr; border-top: 1px 
 dt { font-weight: bold; }
 dd { margin: 0; }
 @media(max-width: 960px) { article { grid-template-columns: 1fr; } img { height: auto; } }
+button { margin-top: 24px; }

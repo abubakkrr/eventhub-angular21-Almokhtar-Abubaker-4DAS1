@@ -7,7 +7,7 @@
       <h1>{{ item.title }}</h1>
       <p>{{ item.description }}</p>
       <dl>
-        <dt>When</dt><dd>{{ item.date | date:'EEEE, MMM d, y · h:mm a' }}</dd>
+        <dt>When</dt><dd>{{ item.date | date:'EEEE, MMM d, y · HH:mm' }}</dd>
         <dt>Where</dt><dd>{{ item.place }}</dd>
         <dt>Entry</dt><dd>{{ item.price ? (item.price | currency:'TND':'code':'1.0-3') : 'Free' }}</dd>
       </dl>
